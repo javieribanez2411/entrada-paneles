@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Construyendo</title>
+<meta name="apple-mobile-web-app-title" content="Construyendo">
+<meta name="theme-color" content="#16303a">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icono-192.png">
+<link rel="manifest" href="manifest.json">
+<style>
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#16303a;color:#f3e6d0;font-family:-apple-system,system-ui,sans-serif}
+  img{width:96px;height:96px;border-radius:22px}
+  a{color:#f3a37a}
+</style>
+</head>
+<body>
+<img src="icono-180.png" alt="">
+<p>Abriendo el panel… <a id="ir" href="#">Entrar</a></p>
+<script>
+  // Página de entrada: solo pone el icono y salta al panel (que sigue pidiendo la cuenta de Google).
+  var PANEL = 'https://script.google.com/macros/s/AKfycbzOc3hovQvGJz6jIoOBwjPJBBBNLxQJPxGgHuGLUpoGVK4AAZh0fiJuZOql5eQ4AAUQ/exec';
+  document.getElementById('ir').href = PANEL;
+  // Normalmente salta al panel. Con ?anadir se queda quieta para poder añadirla a la pantalla de inicio,
+  // y limpia la dirección para que el icono guarde la versión que salta sola.
+  if (location.search.indexOf('anadir') !== -1) {
+    history.replaceState(null, '', location.pathname);
+    document.querySelector('p').innerHTML = 'Ahora pulsa <b>Compartir → Añadir a pantalla de inicio</b>.';
+  } else {
+    location.replace(PANEL);
+  }
+</script>
+</body>
+</html>
